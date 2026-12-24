@@ -273,3 +273,87 @@
     padding: 35px 8px;
   }
 }
+
+.create-form {
+  background: white;
+  padding: 22px;
+  margin: 20px 0;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.create-form h2 {
+  font-size: 19px;
+  margin-bottom: 15px;
+}
+
+.create-form form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.create-form input {
+  flex: 1;
+  min-width: 180px;
+  padding: 12px;
+  border: 1px solid #d8deea;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.document-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.document-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: white;
+  padding: 17px;
+  border-radius: 10px;
+  border: 1px solid #e8ebf2;
+}
+
+.document-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.document-info h3 {
+  font-size: 15px;
+  margin-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+.document-info p {
+  font-size: 12px;
+  color: #7b8495;
+}
+
+.delete-btn {
+  background: #fff0f0;
+  color: #d64545;
+  border: none;
+  padding: 9px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+@media (max-width: 520px) {
+  .create-form form {
+    flex-direction: column;
+  }
+
+  .create-form form button {
+    width: 100%;
+  }
+
+  .document-item {
+    flex-wrap: wrap;
+  }
+}
