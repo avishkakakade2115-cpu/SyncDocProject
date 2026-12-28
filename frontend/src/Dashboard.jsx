@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import "./Dashboard.css";
+import Editor from "./Editor";
 
 function Dashboard() {
   const [documents, setDocuments] = useState(() => {
@@ -13,6 +14,7 @@ function Dashboard() {
   const [search, setSearch] = useState("");
   const [showForm, setShowForm] = useState(false);
   const [documentTitle, setDocumentTitle] = useState("");
+  const [selectedDocument, setSelectedDocument] = useState(null);
 
   useEffect(() => {
     localStorage.setItem("syncdoc-documents", JSON.stringify(documents));
@@ -26,23 +28,45 @@ function Dashboard() {
     const newDocument = {
       id: Date.now(),
       title: documentTitle.trim(),
+      content: "",
       date: new Date().toLocaleDateString(),
     };
 
     setDocuments((previous) => [newDocument, ...previous]);
     setDocumentTitle("");
     setShowForm(false);
+    setSelectedDocument(newDocument);
+  };
+
+  const saveDocument = (updatedDocument) => {
+    setDocuments((previous) =>
+      previous.map((doc) =>
+        doc.id === updatedDocument.id ? updatedDocument : doc
+      )
+    );
+
+    setSelectedDocument(updatedDocument);
   };
 
   const deleteDocument = (id) => {
     setDocuments((previous) =>
-      previous.filter((document) => document.id !== id)
+      previous.filter((doc) => doc.id !== id)
     );
   };
 
   const filteredDocuments = documents.filter((document) =>
     document.title.toLowerCase().includes(search.toLowerCase())
   );
+
+  if (selectedDocument) {
+    return (
+      <Editor
+        document={selectedDocument}
+        onBack={() => setSelectedDocument(null)}
+        onSave={saveDocument}
+      />
+    );
+  }
 
   return (
     <div className="dashboard">
@@ -81,7 +105,10 @@ function Dashboard() {
             <p>Manage your documents and collaborate with your team.</p>
           </div>
 
-          <button className="create-btn" onClick={() => setShowForm(true)}>
+          <button
+            className="create-btn"
+            onClick={() => setShowForm(true)}
+          >
             + Create Document
           </button>
         </section>
@@ -142,7 +169,10 @@ function Dashboard() {
               <p>Your recently accessed files appear here.</p>
             </div>
 
-            <button className="view-btn" onClick={() => setSearch("")}>
+            <button
+              className="view-btn"
+              onClick={() => setSearch("")}
+            >
               View all
             </button>
           </div>
@@ -154,7 +184,14 @@ function Dashboard() {
                   <div className="document-icon">▤</div>
 
                   <div className="document-info">
-                    <h3>{document.title}</h3>
+                    <h3>
+                      <button
+                        className="document-open-btn"
+                        onClick={() => setSelectedDocument(document)}
+                      >
+                        {document.title}
+                      </button>
+                    </h3>
                     <p>Created on {document.date}</p>
                   </div>
 

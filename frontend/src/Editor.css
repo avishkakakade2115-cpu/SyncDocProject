@@ -1,0 +1,133 @@
+* {
+  box-sizing: border-box;
+}
+
+.editor-page {
+  min-height: 100vh;
+  background: #f5f7fb;
+  font-family: Arial, sans-serif;
+  color: #202b3c;
+}
+
+.editor-header {
+  height: 75px;
+  padding: 0 5%;
+  background: white;
+  border-bottom: 1px solid #e8ebf2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.back-btn {
+  background: #f0f4fb;
+  color: #356de0;
+  border: none;
+  padding: 11px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.editor-brand {
+  font-size: 25px;
+  font-weight: bold;
+  color: #356de0;
+}
+
+.save-status {
+  color: #26965b;
+  font-size: 13px;
+}
+
+.editor-workspace {
+  max-width: 950px;
+  min-height: 75vh;
+  margin: 35px auto;
+  padding: 45px 55px;
+  background: white;
+  border: 1px solid #e8ebf2;
+  border-radius: 12px;
+  box-shadow: 0 5px 25px rgba(30, 50, 80, 0.04);
+  display: flex;
+  flex-direction: column;
+}
+
+.editor-title {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 30px;
+  font-weight: bold;
+  color: #202b3c;
+  margin-bottom: 25px;
+}
+
+.editor-toolbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-top: 1px solid #edf0f5;
+  border-bottom: 1px solid #edf0f5;
+  color: #718096;
+  font-size: 13px;
+}
+
+.editor-content {
+  width: 100%;
+  min-height: 430px;
+  margin-top: 25px;
+  border: none;
+  outline: none;
+  resize: vertical;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #344054;
+}
+
+.editor-content::placeholder {
+  color: #aab3c2;
+}
+
+.editor-footer {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #edf0f5;
+  padding-top: 18px;
+  color: #8994a6;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .editor-header {
+    padding: 0 15px;
+  }
+
+  .editor-brand {
+    font-size: 20px;
+  }
+
+  .save-status {
+    font-size: 11px;
+  }
+
+  .back-btn {
+    padding: 9px;
+    font-size: 12px;
+  }
+
+  .editor-workspace {
+    margin: 15px;
+    padding: 25px 18px;
+  }
+
+  .editor-title {
+    font-size: 23px;
+  }
+
+  .editor-content {
+    min-height: 350px;
+  }
+}

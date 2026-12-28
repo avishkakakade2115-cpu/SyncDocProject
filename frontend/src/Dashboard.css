@@ -357,3 +357,18 @@
     flex-wrap: wrap;
   }
 }
+
+.document-open-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: #202b3c;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  text-align: left;
+}
+
+.document-open-btn:hover {
+  color: #356de0;
+}
